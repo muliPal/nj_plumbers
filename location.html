@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location - New Junior Plumbers</title>
+  <link rel="stylesheet" href="location.css">
+  <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="New Junior Plumbers Logo">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>      
+      <li><a href="location.html" class="active">Location</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Our Location</h1>
+      <p>Visit us at Kiserian Market, Nairobi–Kajiado Road</p>
+    </div>
+  </section>
+
+  <!-- MAP SECTION -->
+  <section class="map-section">
+    <h2>Find Us Here</h2>
+
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps?q=-1.4303245,36.6876811&hl=en&z=18&output=embed"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- ACTION BUTTON -->
+    <div class="map-actions">
+      <a 
+        href="https://www.google.com/maps?q=-1.4303245,36.6876811"
+        target="_blank"
+        class="cta">
+        Get Directions on Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- LOCATION DETAILS -->
+  <section class="location-details">
+    <div class="details-grid">
+      <div class="detail-item">
+        <h3>Address</h3>
+        <p>Kiserian Market<br>Nairobi–Kajiado Road</p>
+      </div>
+
+      <div class="detail-item">
+        <h3>Nearby Landmark</h3>
+        <p>Opposite Total Petrol Station</p>
+      </div>
+
+      <div class="detail-item hours-item">
+        <h3>Business Hours</h3>
+        <div class="hours-carousel">
+          <button class="carousel-btn prev-btn" onclick="prevDay()">❮</button>
+          <div class="hours-display">
+            <div class="day-name">Monday</div>
+            <div class="day-hours">6:30 AM – 6:00 PM</div>
+          </div>
+          <button class="carousel-btn next-btn" onclick="nextDay()">❯</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <video class="footer-video" autoplay muted loop playsinline preload="auto">
+      <source src="videos/tap.mp4" type="video/mp4">
+      <source src="videos/footerbg.mp4" type="video/mp4">
+    </video>
+    <div class="footer-content">
+      <div>
+        <h3>New Junior Plumbers</h3>
+        <p>Your trusted plumbing shop in Kiserian.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="location.html">location</a></p>
+        
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p class="phone-link">
+          <svg class="phone-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.6 10.2a15.05 15.05 0 006.2 6.2l1.8-1.8a1 1 0 011-.2c1.1.4 2.3.6 3.5.6a1 1 0 011 1V20a1 1 0 01-1 1C10.3 21 3 13.7 3 4a1 1 0 011-1h2.2a1 1 0 011 1c0 1.2.2 2.4.6 3.5a1 1 0 01-.2 1l-1.8 1.8z"/></svg>
+          <a href="tel:+254725423325">0725423325</a>
+          <span style="opacity:0.8">|</span>
+          <a href="tel:+254701761622">0701761622</a>
+        </p>
+        <p>newjuniorplumbers77@gmail.com</p>
+        <p>Kiserian Market, Nairobi–Kajiado Road</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 New Junior Plumbers. All rights reserved.
+    </div>
+  <script src="footer-scripts.js"></script>
+  </footer>
+
+  <!-- Navbar Scroll Script -->
+  <script>
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Business Hours Carousel
+    const daysData = [
+      { name: 'Monday', hours: '6:30 AM – 6:00 PM' },
+      { name: 'Tuesday', hours: '6:30 AM – 6:00 PM' },
+      { name: 'Wednesday', hours: '6:30 AM – 6:00 PM' },
+      { name: 'Thursday', hours: '6:30 AM – 6:00 PM' },
+      { name: 'Friday', hours: '6:30 AM – 6:00 PM' },
+      { name: 'Saturday', hours: '6:30 AM – 6:00 PM' },
+      { name: 'Sunday', hours: 'Closed' }
+    ];
+
+    let currentDay = 0;
+
+    function updateHoursDisplay() {
+      const dayName = document.querySelector('.day-name');
+      const dayHours = document.querySelector('.day-hours');
+      
+      dayName.textContent = daysData[currentDay].name;
+      dayHours.textContent = daysData[currentDay].hours;
+      
+      // Add animation class
+      dayName.style.animation = 'none';
+      setTimeout(() => {
+        dayName.style.animation = 'slideIn 0.5s ease-in-out';
+      }, 10);
+    }
+
+    function nextDay() {
+      currentDay = (currentDay + 1) % daysData.length;
+      updateHoursDisplay();
+    }
+
+    function prevDay() {
+      currentDay = (currentDay - 1 + daysData.length) % daysData.length;
+      updateHoursDisplay();
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - New Junior Plumbers</title>
+  <link rel="stylesheet" href="products.css">
+  <link rel="stylesheet" href="footer.css">
+  
+</head>
+<body>
+
+  <!-- Navigation (same as homepage) -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="New Junior Plumbers Logo">
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>      
+      <li><a href="location.html">Location</a></li>
+    </ul>
+  </nav>
+    <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-images">
+      <img src="images/products/WhatsApp Image 2026-01-26 at 7.26.04 PM.jpeg" alt="Service Image 1">
+      <img src="images/products/WhatsApp Image 2026-01-26 at 7.26.02 PM.jpeg" alt="Service Image 2">
+      <img src="images/products/WhatsApp Image 2026-01-26 at 7.26.00 PM.jpeg" alt="Service Image 3">
+    </div>
+    <div class="hero-overlay">
+      <h1>Our products</h1>
+      <p>Scroll down to view our diverse products</p>
+    </div>
+  </section>
+
+  <!-- Products Slider -->
+  <section class="slider">
+    <div id="sliderTrack" class="sliderTrack">
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <!-- Shop Video Section (video full-bleed, text below) -->
+  <section id="shop" class="video-section">
+    <video class="video-player full-bleed" autoplay muted loop playsinline>
+      <source src="videos/junior.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-content">
+      <div class="video-text">
+        <h2>Our Shop — New Junior Plumbers</h2>
+        <p>Take a short tour of our Kiserian shop where we stock quality plumbing supplies and provide expert advice. You'll see our selection of pipes, fittings, fixtures, and irrigation equipment that serve both homeowners and professional installers.</p>
+        <p>Visit us at Kiserian Market or call <a href="tel:+254725423325">0725423325</a> for enquiries and orders.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ingco Brand Section (video full-bleed, text below) -->
+  <section id="ingco" class="video-section">
+    <video class="video-player full-bleed" autoplay muted loop playsinline>
+      <source src="videos/ingko.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-content">
+      <div class="video-text">
+        <h2>Ingco Products</h2>
+        <p>We stock Ingco-brand tools and equipment known for reliability and value. This range includes hand tools, power tools, and specialised accessories suitable for plumbing installations and maintenance.</p>
+        <p>Ingco products are ideal for professionals and DIY enthusiasts seeking durable, cost-effective tools. Ask in-store for availability or call <a href="tel:+254725423325">0725423325</a>.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Navbar Scroll Script -->
+  <script>
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+  </script>
+
+  <script src="products.js"></script>
+  
+  <!-- FOOTER -->
+  <!-- <footer>
+   
+    <div class="footer-content">
+      <div>
+        <h3>New Junior Plumbers</h3>
+        <p>Your trusted plumbing shop in Kiserian.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="services.html">Services</a></p>
+        
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p class="phone-link">
+          <svg class="phone-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.6 10.2a15.05 15.05 0 006.2 6.2l1.8-1.8a1 1 0 011-.2c1.1.4 2.3.6 3.5.6a1 1 0 011 1V20a1 1 0 01-1 1C10.3 21 3 13.7 3 4a1 1 0 011-1h2.2a1 1 0 011 1c0 1.2.2 2.4.6 3.5a1 1 0 01-.2 1l-1.8 1.8z"/></svg>
+          <a href="tel:+254725423325">0725423325</a>
+          <span style="opacity:0.8">|</span>
+          <a href="tel:+254701761622">0701761622</a>
+        </p>
+        <p>info@newjuniorplumbers.co.ke</p>
+        <p>Kiserian Market, Nairobi-Kajiado Road</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 New Junior Plumbers. All rights reserved.
+    </div>
+  <script src="footer-scripts.js"></script>
+  </footer> -->
+    <!-- FOOTER -->
+  <footer>
+    <video class="footer-video" autoplay muted loop playsinline preload="auto">
+      <source src="videos/tap.mp4" type="video/mp4">
+    </video>
+    <div class="footer-content">
+      <div>
+        <h3>New Junior Plumbers</h3>
+        <p>Your trusted plumbing shop in Kiserian.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="index.html">Home</a></p>
+        <p><a href="products.html">Products</a></p>
+        <p><a href="location.html">location</a></p>
+        
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p class="phone-link">
+          <svg class="phone-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.6 10.2a15.05 15.05 0 006.2 6.2l1.8-1.8a1 1 0 011-.2c1.1.4 2.3.6 3.5.6a1 1 0 011 1V20a1 1 0 01-1 1C10.3 21 3 13.7 3 4a1 1 0 011-1h2.2a1 1 0 011 1c0 1.2.2 2.4.6 3.5a1 1 0 01-.2 1l-1.8 1.8z"/></svg>
+          <a href="tel:+254725423325">0725423325</a>
+          <span style="opacity:0.8">|</span>
+          <a href="tel:+254701761622">0701761622</a>
+        </p>
+        <p>newjuniorplumbers77@gmail.com</p>
+        <p>Kiserian Market, Nairobi-Kajiado Road</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 New Junior Plumbers. All rights reserved.
+    </div>
+  <script src="footer-scripts.js"></script>
+  </footer>
+</body>
+</html>

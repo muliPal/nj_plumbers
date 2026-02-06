@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Junior Plumbers</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="junior.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="services.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="images/logo.png" alt="New Junior Plumbers Logo">
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>      
+      <li><a href="location.html">Location</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="./videos/home.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay">
+      <h1>New Junior Plumbers</h1>
+      <p>New Junior Plumbers is a trusted plumbing and irrigation service 
+        delivering reliable installation, repair, and maintenance solutions for 
+        homes and businesses. We combine skilled workmanship, prompt service,
+         and attention to detail to ensure efficient systems and long-lasting 
+         results our customers can rely on.</p>
+      <a href="products.html" class="cta">View Products</a>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2>What We Offer</h2>
+
+    <div class="feature-grid">
+      <div class="service-item">
+        <img src="images/product1.jpg" alt="Pipe Installation">
+        <h3>Pipe Installation & Repair</h3>
+        <p>Expert installation and repair of PVC, metal, and other piping systems.</p>
+      </div>
+      <div class="service-item">
+        <img src="images/product2.jpg" alt="Fixture Installation">
+        <h3>Fixture Installation</h3>
+        <p>Installation of taps, showers, sinks, and toilets with precision.</p>
+      </div>
+      <div class="service-item">
+        <img src="images/product3.jpg" alt="Leak Detection">
+        <h3>Leak Detection & Fixing</h3>
+        <p>Advanced leak detection and quick, reliable repairs.</p>
+      </div>
+      <div class="service-item">
+        <img src="images/product4.jpg" alt="Drain Cleaning">
+        <h3>Drain Cleaning</h3>
+        <p>Professional drain cleaning to prevent blockages and backups.</p>
+      </div>
+      <div class="service-item">
+        <img src="images/whatsapp.jpg" alt="Consultation">
+        <h3>Plumbing Consultation</h3>
+        <p>Expert advice on plumbing systems and hardware selection. 
+          <br>
+        </p>
+      </div>
+      <div class="service-item">
+        <img src="images/logo.png" alt="Maintenance">
+        <h3>Maintenance Services</h3>
+        <p>Regular maintenance to keep your plumbing in top condition.</p>
+      </div>
+      <div class="service-item">
+        <img src="images/product1.jpg" alt="Irrigation Systems">
+        <h3>Irrigation Systems</h3>
+        <p>Design, installation and maintenance of irrigation systems for gardens and landscapes — drip, sprinkler, and automated controllers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION WITH VIDEO BACKGROUND -->
+  <section class="cta-section">
+
+    <!-- Background Video -->
+    <video class="cta-video" autoplay muted loop playsinline>
+      <source src="./videos/tap.mp4" type="video/mp4">
+    </video>
+
+    <!-- Overlay Content -->
+    <div class="cta-overlay">
+      <h2>Visit Our Shop in Kiserian</h2>
+      <p>Quality products. Professional service. Fair pricing.</p>
+    <svg class="phone-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.6 10.2a15.05 15.05 0 006.2 6.2l1.8-1.8a1 1 0 011-.2c1.1.4 2.3.6 3.5.6a1 1 0 011 1V20a1 1 0 01-1 1C10.3 21 3 13.7 3 4a1 1 0 011-1h2.2a1 1 0 011 1c0 1.2.2 2.4.6 3.5a1 1 0 01-.2 1l-1.8 1.8z"/></svg>
+    <a href="tel:+254725423325">0725423325</a>
+    </div>
+
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <!-- <a href="https://wa.me/254725423325" target="_blank" class="whatsapp-float">
+    <img src="images/whatsapp.jpg" alt="Chat on WhatsApp">
+  </a> -->
+
+  <!-- Navbar Scroll Script -->
+  <script>
+    const navbar = document.querySelector('.navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+  </script>
+</body>
+</html>
