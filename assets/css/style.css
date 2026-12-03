@@ -765,3 +765,13 @@ button, input, select, textarea { font: inherit; }
   .variants .vprice { grid-column: 2; grid-row: 2; font-size: .85rem; }
   .vadd { grid-column: 3; grid-row: 1 / span 2; }
 }
+
+/* ---------- Phones: nothing may push the page sideways ----------
+   Side-sliding reveals start 36px off to the side, which widened the page
+   (sideways wobble) on phones. Below 900px they rise vertically instead, and
+   the body clips any stray decoration as a safety net. */
+body { overflow-x: hidden; }
+@supports (overflow: clip) { body { overflow-x: clip; } }
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .reveal--left, .reveal--right { transform: translateY(28px); }
+}
