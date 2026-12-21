@@ -380,6 +380,13 @@
         : '<b class="ask">Ask for price</b><small>We will confirm the price on WhatsApp.</small>';
       if (v[3]) $("ppMain").querySelector("img").src = IMG + v[3];
       view.querySelectorAll("#ppChips button").forEach(b => b.classList.toggle("is-on", Number(b.dataset.v) === v[0]));
+      if (v[3]) view.querySelectorAll("[data-ph]").forEach(b => b.classList.toggle("is-on", b.dataset.ph === v[3]));
+      // Bring the chosen name into view when the list of names scrolls (computers; on phones the list is not boxed)
+      const box = $("ppChips"), on = box && box.querySelector("button.is-on");
+      if (on && box.scrollHeight > box.clientHeight + 2) {
+        const top = on.offsetTop - box.offsetTop, h = on.offsetHeight;
+        if (top < box.scrollTop || top + h > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top - 8);
+      }
       const name = nice(g.t) + (g.v.length > 1 ? " (" + nice(v[1]) + ")" : "");
       $("ppAsk").href = wa("Hello New Junior Plumbers, do you have " + name + "? Please share the price and availability.");
       $("ppTable").innerHTML = [["Product code", String(v[0]).padStart(5, "0")], g.v.length > 1 ? ["Size / type", nice(v[1])] : null,
@@ -391,7 +398,13 @@
       const chip = e.target.closest("#ppChips button");
       if (chip) { set(g.v.find(v => v[0] === Number(chip.dataset.v))); return; }
       const th = e.target.closest("[data-ph]");
-      if (th) { $("ppMain").querySelector("img").src = IMG + th.dataset.ph; view.querySelectorAll("[data-ph]").forEach(b => b.classList.toggle("is-on", b === th)); return; }
+      if (th) {
+        // A photo picks the product it shows (the current one if it shares the photo), so name, price and photo agree
+        const v = pick[3] === th.dataset.ph ? pick : g.v.find(x => x[3] === th.dataset.ph);
+        if (v) set(v);
+        else { $("ppMain").querySelector("img").src = IMG + th.dataset.ph; view.querySelectorAll("[data-ph]").forEach(b => b.classList.toggle("is-on", b === th)); }
+        return;
+      }
       const q = e.target.closest("[data-q]");
       if (q) { const i = $("ppQty"); i.value = Math.max(1, (Number(i.value) || 1) + Number(q.dataset.q)); return; }
       if (e.target.closest("#ppAdd")) {
