@@ -17,6 +17,7 @@
   const DATA = window.NJP_CATALOG_URL || "assets/data/catalog.json";
   const IMG = window.NJP_CATALOG_IMAGES || "images/catalog/";
   const CART_KEY = "njp-order-list";
+  const ORDERS_KEY = "njp-sent-orders";   // orders sent from this browser, newest first (last 10)
   const PAGE = 40;
   const ALIASES = { plumbing: "pipes-and-fittings", power: "power-tools", hand: "hand-tools",
                     machinery: "garden-and-outdoor-power-equipment", garden: "garden-watering-and-irrigation",
@@ -101,10 +102,29 @@
   function renderCart() {
     const body = $("cartBody"), foot = $("cartFoot");
     if (!cart.length) {
-      body.innerHTML = '<p class="cart-empty">Your order list is empty.<br>Tap <b>+</b> on a product to add it.</p>';
+      const orders = sentOrders();
+      const just = justSent && orders[0] && orders[0].ref === justSent ? orders[0] : null;
+      body.innerHTML =
+        (just
+          ? '<div class="cart-sent"><div class="cart-sent__tick" aria-hidden="true">✓</div><h3>Order sent</h3>' +
+            "<p>Order <b>" + esc(just.ref) + "</b> was passed to WhatsApp. We will reply there with availability and the final price.</p>" +
+            '<p class="cart-sent__actions"><a href="' + wa(just.message) + '" target="_blank" rel="noopener">WhatsApp didn\'t open? Send again</a>' +
+            '<button type="button" data-order="' + esc(just.ref) + '" data-act="restore">Put items back</button></p></div>'
+          : '<p class="cart-empty">Your order list is empty.<br>Tap <b>+</b> on a product to add it.</p>') +
+        (orders.length > (just ? 1 : 0)
+          ? '<h3 class="cart-past__head">Your recent orders</h3><ul class="cart-past">' +
+            orders.filter(o => !just || o.ref !== just.ref).map(o =>
+              "<li><div><b>" + esc(o.ref) + "</b><small>" + esc(o.when) + " · " + o.lines.length + " item" + (o.lines.length === 1 ? "" : "s") +
+              (o.total ? " · " + money(o.total) : "") + "</small><small>" + esc(o.lines.slice(0, 3).map(l => l.qty + " × " + l.name + (l.detail ? " " + l.detail : "")).join(", ")) +
+              (o.lines.length > 3 ? " …" : "") + "</small></div>" +
+              '<button type="button" data-order="' + esc(o.ref) + '" data-act="restore">Order again</button></li>').join("") +
+            '</ul><p class="cart-hint">Saved on this device only.</p>'
+          : "");
       foot.innerHTML = "";
       return;
     }
+    justSent = null;
+    orderRef = orderRef || newRef();
     body.innerHTML = cart.map((l, i) =>
       '<div class="cart-line" data-i="' + i + '"><div class="cart-line__img">' + photo(l.photo, l.name) + "</div>" +
       "<div><b>" + esc(l.name) + "</b>" + (l.detail ? "<small>" + esc(l.detail) + "</small>" : "") +
@@ -123,13 +143,47 @@
       (priced.length ? '<div class="cart-total"><span>Total' + (unpriced ? " (priced items)" : "") + "</span><span>" + money(total) + "</span></div>" : "") +
       '<p class="cart-hint">' + (unpriced ? unpriced + " item" + (unpriced === 1 ? " has" : "s have") + " no price yet; we will confirm. " : "") +
       "We reply on WhatsApp with availability and the final price.</p>" +
-      '<a class="btn btn--whatsapp" target="_blank" rel="noopener" href="' + wa(orderMessage()) + '">Send order on WhatsApp</a>';
+      '<a class="btn btn--whatsapp" id="cartSend" target="_blank" rel="noopener" href="' + wa(orderMessage()) + '">Send order on WhatsApp</a>';
+  }
+  // ---- sent orders: the list is cleared once sent, and the order kept here so it can be resent or reordered
+  let orderRef = null, justSent = null;
+  function newRef() {
+    const d = new Date(), two = n => String(n).padStart(2, "0");
+    return "W" + String(d.getFullYear()).slice(2) + two(d.getMonth() + 1) + two(d.getDate()) + "-" +
+      Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+  function sentOrders() {
+    try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch (e) { return []; }
+  }
+  function markSent() {
+    const priced = cart.filter(l => l.price !== null);
+    const order = {
+      ref: orderRef, message: orderMessage(),
+      when: new Date().toLocaleString("en-KE", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
+      lines: cart.map(l => Object.assign({}, l)), total: priced.reduce((s, l) => s + l.price * l.qty, 0)
+    };
+    try { localStorage.setItem(ORDERS_KEY, JSON.stringify([order].concat(sentOrders().filter(o => o.ref !== order.ref)).slice(0, 10))); } catch (e) { /* storage off */ }
+    justSent = order.ref;
+    orderRef = null;
+    cart = [];
+    saveCart(); renderCart();
+  }
+  function restoreOrder(ref) {
+    const o = sentOrders().find(x => x.ref === ref);
+    if (!o) return;
+    o.lines.forEach(l => {
+      const line = cart.find(c => c.product === l.product);
+      if (line) line.qty += l.qty; else cart.push(Object.assign({}, l));
+    });
+    justSent = null;
+    saveCart(); renderCart();
+    toast("Items put back in your order list");
   }
   function orderMessage() {
     const lines = cart.map(l => "• " + l.qty + " × " + l.name + (l.detail ? " (" + l.detail + ")" : "") + (l.price !== null ? " — " + money(l.price) + " each" : ""));
     const priced = cart.filter(l => l.price !== null);
     const total = priced.reduce((s, l) => s + l.price * l.qty, 0);
-    return "Hello New Junior Plumbers, I would like to order:\n" + lines.join("\n") +
+    return "Hello New Junior Plumbers, I would like to order (ref " + orderRef + "):\n" + lines.join("\n") +
       (priced.length ? "\nTotal of priced items: " + money(total) : "") +
       "\n" + (delivery === "deliver" ? "Please deliver to me (I will share my location)." : "I will collect at the shop.") +
       "\nPlease confirm availability and the total.";
@@ -137,11 +191,15 @@
   $("cartBody").addEventListener("click", e => {
     const b = e.target.closest("button[data-act]");
     if (!b) return;
+    if (b.dataset.act === "restore") { restoreOrder(b.dataset.order); return; }
     const i = Number(b.closest(".cart-line").dataset.i);
     if (b.dataset.act === "inc") cart[i].qty++;
     if (b.dataset.act === "dec") cart[i].qty = Math.max(1, cart[i].qty - 1);
     if (b.dataset.act === "remove") cart.splice(i, 1);
     saveCart(); renderCart();
+  });
+  $("cartFoot").addEventListener("click", e => {
+    if (e.target.closest("#cartSend")) setTimeout(markSent, 0);   // after the browser has followed the link
   });
   $("cartFoot").addEventListener("change", e => { if (e.target.name === "how") { delivery = e.target.value; renderCart(); } });
   function openCart() { renderCart(); $("cartDrawer").hidden = false; $("cartBackdrop").hidden = false; $("cartClose").focus(); }
