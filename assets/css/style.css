@@ -599,6 +599,7 @@ body { overflow-x: hidden; }
 .branch-card__head .stat__icon { background: var(--blue-50); color: var(--blue-600); flex: none; }
 .branch-card__head h3 { margin: 0; font-size: 1.3rem; }
 .branch-card__addr { margin: 0; font-weight: 600; color: var(--ink); }
+.branch-card__hours { margin: 0; font-size: .9rem; font-weight: 600; color: var(--green-500); }
 .branch-card__note { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
 .branch-card__actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
 .branch-card__link { font-weight: 600; }
