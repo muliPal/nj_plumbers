@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261221c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,13 @@
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
       "opens": "06:30", "closes": "18:00"
-    }]
+    }],
+    "department": [
+      { "@type": "HardwareStore", "name": "New Junior Plumbers & Hardware – Rimpa",
+        "address": { "@type": "PostalAddress", "streetAddress": "Magadi Road, opposite Destiny Supermarket", "addressLocality": "Rimpa", "addressRegion": "Kajiado County", "addressCountry": "KE" } },
+      { "@type": "HardwareStore", "name": "New Junior Plumbers & Hardware – Kiserian Triangle",
+        "address": { "@type": "PostalAddress", "streetAddress": "Kiserian Triangle, opposite Co-operative Bank", "addressLocality": "Kiserian", "addressRegion": "Kajiado County", "addressCountry": "KE" } }
+    ]
   }
   </script>
 </head>
@@ -86,7 +92,7 @@
     <div class="container">
       <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Location</span></nav>
       <h1 class="reveal" style="--d:.05s">Visit New Junior Plumbers</h1>
-      <p class="reveal" style="--d:.12s">Our main branch is at Kiserian Market on the Nairobi–Kajiado Road, opposite Total — plumbing, sanitary, irrigation and tools under one roof.</p>
+      <p class="reveal" style="--d:.12s">Three branches: our main shop at Kiserian Market on the Nairobi–Kajiado Road, opposite Total, plus Rimpa on Magadi Road and Kiserian Triangle.</p>
     </div>
   </section>
 
@@ -117,7 +123,40 @@
     </div>
   </section>
 
-  <section class="section section--soft">
+  <section class="section section--soft" id="branches">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Our branches</span>
+        <h2>Three shops near you</h2>
+        <p>Visit our main branch in Kiserian, or the nearest of our branches at Rimpa and Kiserian Triangle. Call <a href="tel:+254725423325">0725 423 325</a> before you come and we'll tell you which branch has what you need.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="branch-card reveal" style="--d:0.00s">
+          <span class="branch-card__badge branch-card__badge--main">Main branch</span>
+          <div class="branch-card__head"><div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Kiserian</h3></div>
+          <p class="branch-card__addr">Kiserian Market, Nairobi–Kajiado Road<br>Opposite Total Petrol Station</p>
+          <p class="branch-card__note">Our biggest shop, with the full tools display. Open Mon–Sat 6:30 AM – 6:00 PM.</p>
+          <div class="branch-card__actions"><a class="btn btn--outline btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=-1.4303245,36.6876811" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Get directions</a><a class="branch-card__link" href="#inside">See inside ›</a></div>
+        </article>
+        <article class="branch-card reveal" style="--d:0.08s">
+          <span class="branch-card__badge">Branch</span>
+          <div class="branch-card__head"><div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Rimpa</h3></div>
+          <p class="branch-card__addr">Rimpa, Magadi Road<br>Opposite Destiny Supermarket</p>
+          <p class="branch-card__note">Our branch on Magadi Road at Rimpa. Call ahead to check stock.</p>
+          <div class="branch-card__actions"><a class="btn btn--outline btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Destiny%20Supermarket%20Rimpa%2C%20Kenya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Find in Maps</a></div>
+        </article>
+        <article class="branch-card reveal" style="--d:0.16s">
+          <span class="branch-card__badge">Branch</span>
+          <div class="branch-card__head"><div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h3>Kiserian Triangle</h3></div>
+          <p class="branch-card__addr">Kiserian Triangle<br>Opposite Co-operative Bank</p>
+          <p class="branch-card__note">Our branch at Kiserian Triangle. Call ahead to check stock.</p>
+          <div class="branch-card__actions"><a class="btn btn--outline btn--sm" href="https://www.google.com/maps/search/?api=1&amp;query=Co-operative%20Bank%20Kiserian%2C%20Kenya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Find in Maps</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inside">
     <div class="container">
       <div class="section-head center reveal">
         <span class="eyebrow">Inside our shop</span>
@@ -139,7 +178,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--soft">
     <div class="container">
       <div class="section-head center reveal">
         <span class="eyebrow">What you'll find</span>
@@ -229,7 +268,7 @@
         <ul class="footer__contact">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><span><a href="tel:+254725423325">0725 423 325</a><br><a href="tel:+254701761622">0701 761 622</a></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:newjuniorplumbers77@gmail.com">newjuniorplumbers77@gmail.com</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Kiserian Market, Nairobi–Kajiado Road<br>Opposite Total Petrol Station</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Main branch: Kiserian Market, Nairobi–Kajiado Road, opposite Total Petrol Station<br>Also at Rimpa (Magadi Road, opposite Destiny Supermarket) and Kiserian Triangle (opposite Co-operative Bank) — <a href="location#branches">our branches</a></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Mon–Sat: 6:30 AM – 6:00 PM<br>Sunday: Closed</span></li>
         </ul>
       </div>

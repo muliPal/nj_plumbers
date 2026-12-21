@@ -583,3 +583,22 @@ body { overflow-x: hidden; }
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   .reveal--left, .reveal--right { transform: translateY(28px); }
 }
+
+/* ---------- Branches (location page) ---------- */
+.branch-card {
+  position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+  display: flex; flex-direction: column; gap: 10px; transition: box-shadow .3s, transform .3s var(--ease);
+}
+.branch-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+.branch-card__badge {
+  align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; background: var(--blue-50); color: var(--blue-600);
+}
+.branch-card__badge--main { background: var(--orange-500); color: #fff; }
+.branch-card__head { display: flex; align-items: center; gap: 14px; }
+.branch-card__head .stat__icon { background: var(--blue-50); color: var(--blue-600); flex: none; }
+.branch-card__head h3 { margin: 0; font-size: 1.3rem; }
+.branch-card__addr { margin: 0; font-weight: 600; color: var(--ink); }
+.branch-card__note { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+.branch-card__actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+.branch-card__link { font-weight: 600; }
