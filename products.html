@@ -19,6 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+  <link rel="preload" href="assets/data/catalog.json" as="fetch" crossorigin>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,13 +69,14 @@
   </section>
 
   <main id="main">
-  <!-- Shop: products come live from the POS database (assets/js/catalog.js) -->
+  <!-- Shop: products from the clean product list (assets/data/catalog.json, built by tools/build_catalog.py) -->
   <section class="shop" id="catalog">
     <div class="shop-bar">
       <div class="container shop-bar__row">
+        <a class="shop-home" href="#" aria-label="Shop home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9V6a4 4 0 018 0v3"/></svg><span>Shop</span></a>
         <form class="shop-search" id="shopSearch" role="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <input id="productSearch" type="search" placeholder="Search products, brands and sizes" aria-label="Search products" autocomplete="off">
+          <input id="productSearch" type="search" placeholder="Search pipes, fittings, taps, tools, sizes…" aria-label="Search products" autocomplete="off">
           <button type="submit">Search</button>
         </form>
         <button type="button" class="shop-cart" id="cartOpen" aria-label="Order list">
@@ -82,36 +85,18 @@
           <span class="shop-cart__label">Order list</span>
         </button>
       </div>
-      <nav class="container shop-cats" id="categoryChips" aria-label="Departments"></nav>
     </div>
 
     <div class="container shop-body">
-      <div id="shopHome"></div>
-      <div id="shopGrid" hidden>
-        <div class="rail__head">
-          <h2 id="gridTitle">Products</h2>
-          <button type="button" class="rail__all" id="gridBack">← All departments</button>
-        </div>
-        <p class="shop-count" id="productCount" aria-live="polite"></p>
-        <div class="shop-grid" id="productList"></div>
-        <div class="shop-more"><button type="button" class="btn btn--primary" id="gridMore" hidden>Show more products</button></div>
-      </div>
-      <p class="shop-note">Can't see what you need? We stock far more than we list here — <a href="https://wa.me/254725423325?text=Hello%20New%20Junior%20Plumbers%2C%20do%20you%20have%20" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>
+      <div id="shopView"><p class="shop-loading">Loading products…</p></div>
+      <p class="shop-note">Can't see what you need? We stock far more than we list here. <a href="https://wa.me/254725423325?text=Hello%20New%20Junior%20Plumbers%2C%20do%20you%20have%20" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
     </div>
   </section>
-
-  <dialog class="pdialog" id="productDialog" aria-labelledby="pdTitle">
-    <div class="pdialog__head">
-      <h2 id="pdTitle"></h2>
-      <button type="button" class="pdialog__close" data-close aria-label="Close">✕</button>
-    </div>
-    <div class="pdialog__body" id="pdBody"></div>
-  </dialog>
 
   <aside class="drawer" id="cartDrawer" aria-label="Order list" hidden>
     <div class="drawer__head">
       <h2>Your order list</h2>
-      <button type="button" class="pdialog__close" id="cartClose" aria-label="Close">✕</button>
+      <button type="button" class="drawer__close" id="cartClose" aria-label="Close">✕</button>
     </div>
     <div class="drawer__body" id="cartBody"></div>
     <div class="drawer__foot" id="cartFoot"></div>
