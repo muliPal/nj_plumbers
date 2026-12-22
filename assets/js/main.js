@@ -266,4 +266,99 @@
       form.reset();
     });
   }
+
+  /* ---------- Hero sliders ([data-slider]) ----------
+     Slides move on by themselves; a bar on the current one's tab shows the
+     time left. They pause while pointed at, used, hidden or paused by the
+     button, and never move by themselves when motion is reduced. */
+  document.querySelectorAll("[data-slider]").forEach(root => {
+    const slides = Array.from(root.querySelectorAll(".hs-slide"));
+    const tabs = root.querySelector(".hs__tabs");
+    if (slides.length < 2 || !tabs) return;
+    const TIME = Number(root.dataset.time) || 7000;
+    root.style.setProperty("--hs-time", TIME + "ms");
+    root.setAttribute("aria-roledescription", "carousel");
+    const buttons = slides.map((slide, i) => {
+      slide.setAttribute("role", "group");
+      slide.setAttribute("aria-roledescription", "slide");
+      slide.setAttribute("aria-label", (i + 1) + " of " + slides.length + ": " + slide.dataset.name);
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "hs__tab"; b.textContent = slide.dataset.name;
+      const time = document.createElement("i");
+      time.className = "hs__time"; time.setAttribute("aria-hidden", "true");
+      b.appendChild(time);
+      b.addEventListener("click", () => go(i));
+      tabs.appendChild(b);
+      return b;
+    });
+    let at = 0, held = 0, stopped = reduceMotion;
+    // The time left on the slide showing, kept while paused.
+    let left = TIME, since = 0, timer = 0;
+    function clock() {
+      const paused = stopped || held > 0 || document.hidden;
+      if (timer) { clearTimeout(timer); timer = 0; left -= Date.now() - since; }
+      if (!paused) { since = Date.now(); timer = setTimeout(() => { timer = 0; go(at + 1); }, Math.max(0, left)); }
+    }
+    const pause = root.querySelector("[data-hs-pause]");
+    function state() {
+      root.classList.toggle("is-paused", stopped || held > 0 || document.hidden);
+      clock();
+      if (pause) {
+        pause.setAttribute("aria-label", stopped ? "Play the slides" : "Pause the slides");
+        pause.innerHTML = stopped
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+      }
+    }
+    function go(i) {
+      at = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === at;
+        s.classList.toggle("is-on", on);
+        s.setAttribute("aria-hidden", on ? "false" : "true");
+        s.inert = !on;
+      });
+      buttons.forEach((b, k) => { b.classList.remove("is-on"); b.setAttribute("aria-current", k === at ? "true" : "false"); });
+      void buttons[at].offsetWidth;               // restart its timer bar
+      buttons[at].classList.add("is-on");
+      if (timer) { clearTimeout(timer); timer = 0; }
+      left = TIME;
+      clock();
+      const x = tabs.scrollLeft + buttons[at].getBoundingClientRect().left - tabs.getBoundingClientRect().left - 12;
+      tabs.scrollTo({ left: at === 0 ? 0 : Math.max(0, x), behavior: reduceMotion ? "auto" : "smooth" });
+      // The next slide's photos load now, so it shows at once.
+      [slides[at], slides[(at + 1) % slides.length]].forEach(s =>
+        s.querySelectorAll("img[data-src]").forEach(img => { img.src = img.dataset.src; img.removeAttribute("data-src"); }));
+    }
+    root.querySelector("[data-hs-prev]")?.addEventListener("click", () => go(at - 1));
+    root.querySelector("[data-hs-next]")?.addEventListener("click", () => go(at + 1));
+    pause?.addEventListener("click", () => { stopped = !stopped; state(); });
+    root.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { held++; state(); } });
+    root.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { held = Math.max(0, held - 1); state(); } });
+    root.addEventListener("focusin", () => { held++; state(); });
+    root.addEventListener("focusout", e => { if (!root.contains(e.relatedTarget)) { held = Math.max(0, held - 1); state(); } });
+    document.addEventListener("visibilitychange", state);
+    root.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") { go(at - 1); e.preventDefault(); }
+      if (e.key === "ArrowRight") { go(at + 1); e.preventDefault(); }
+    });
+    // Swipe on phones.
+    let x0 = null, y0 = 0;
+    root.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") { x0 = e.clientX; y0 = e.clientY; } });
+    root.addEventListener("pointerup", e => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1));
+    });
+    // Links to the shop below scroll down to it.
+    root.addEventListener("click", e => {
+      const a = e.target.closest("a[data-to-shop]");
+      if (!a) return;
+      if (a.getAttribute("href") === "#catalog") e.preventDefault();
+      setTimeout(() => document.getElementById("catalog")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }), 60);
+    });
+    go(0);
+    state();
+  });
 })();

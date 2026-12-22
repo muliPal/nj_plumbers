@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222t">
   <link rel="stylesheet" href="assets/css/shop.css?v=20261222b">
   <link rel="preload" href="assets/data/catalog.json" as="fetch" crossorigin>
 </head>
@@ -59,12 +59,113 @@
     </div>
   </header>
 
-  <section class="page-hero page-hero--compact">
-    <div class="page-hero__bg"><img src="images/web/ingco-display.jpg" alt="" fetchpriority="high"></div>
-    <div class="container">
-      <nav class="crumbs reveal" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Products</span></nav>
-      <h1 class="reveal" style="--d:.05s">Shop our products</h1>
-      <p class="reveal" style="--d:.12s">The same stock as our Kiserian shop — add what you need to your order list and send it to us on WhatsApp.</p>
+  <section class="hs" data-slider data-time="7000" aria-label="What we sell">
+    <div class="hs__track">
+      <article class="hs-slide is-on" data-name="All products">
+        <div class="hs-slide__bg" aria-hidden="true"><img src="images/web/ingco-display.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Products</span></nav>
+            <span class="hs-eyebrow">New Junior Plumbers &amp; Hardware</span>
+            <h1>Shop our products</h1>
+            <p>Pipes, fittings, taps, tools and more: the same stock as our shops. Add what you need to your order list and send it to us on WhatsApp.</p>
+            <ul class="hs-tags"><li>Three branches</li><li>Order on WhatsApp</li><li>We deliver</li></ul><div class="hs-slide__acts"><a class="btn btn--primary" href="#catalog" data-to-shop>Start shopping <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost-light" href="location">Visit a branch</a></div>
+          </div>
+          <figure class="hs-media"><img src="images/web/ingco-display.jpg" alt="INGCO power tools on display at our Kiserian shop" fetchpriority="high"></figure>
+        </div>
+      </article>
+      <article class="hs-slide" data-name="Pipes &amp; fittings">
+        <div class="hs-slide__bg" aria-hidden="true"><img data-src="images/web/brass-fittings.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <span class="hs-eyebrow">Pipes &amp; Fittings</span>
+            <h2>Every pipe, and everything to join it</h2>
+            <p>PPR, PVC, GI, CPVC, HDPE and PE pipes with their elbows, tees, sockets, adaptors and clips.</p>
+            <ul class="hs-tags"><li>PPR</li><li>PVC</li><li>GI</li><li>HDPE</li><li>CPVC</li></ul><div class="hs-slide__acts"><a class="btn btn--primary" href="#d/pipes-and-fittings" data-to-shop>Shop pipes &amp; fittings <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <figure class="hs-media"><img data-src="images/web/brass-fittings.jpg" alt="Brass pipe fittings"></figure>
+        </div>
+      </article>
+      <article class="hs-slide" data-name="Taps &amp; mixers">
+        <div class="hs-slide__bg" aria-hidden="true"><img data-src="images/web/tap-poster.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <span class="hs-eyebrow">Taps &amp; Mixers</span>
+            <h2>Taps and mixers for every sink and shower</h2>
+            <p>Garden and kitchen taps, basin and sink mixers, and the valves behind them.</p>
+            <div class="hs-slide__acts"><a class="btn btn--primary" href="#d/taps-and-mixers" data-to-shop>Shop taps &amp; mixers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <figure class="hs-media"><img data-src="images/web/tap-poster.jpg" alt="A garden tap on a wall"></figure>
+        </div>
+      </article>
+      <article class="hs-slide" data-name="Bathrooms">
+        <div class="hs-slide__bg" aria-hidden="true"><img data-src="images/web/toilet.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <span class="hs-eyebrow">Sanitaryware</span>
+            <h2>Fit out the whole bathroom</h2>
+            <p>Toilets, cisterns and flush fittings, basins and sinks, and bathroom accessories, plus showers and water heaters.</p>
+            <ul class="hs-tags"><li>Toilets</li><li>Basins &amp; sinks</li><li>Cisterns</li><li>Accessories</li></ul><div class="hs-slide__acts"><a class="btn btn--primary" href="#d/sanitaryware" data-to-shop>Shop sanitaryware <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <figure class="hs-media"><img data-src="images/web/toilet.jpg" alt="A wall-hung toilet"></figure>
+        </div>
+      </article>
+      <article class="hs-slide" data-name="Power tools">
+        <div class="hs-slide__bg" aria-hidden="true"><img data-src="images/web/ingco-drills.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <span class="hs-eyebrow">Power Tools</span>
+            <h2>Drills, grinders and power tools</h2>
+            <p>Corded and cordless drills and drivers, angle grinders and polishers, with the bits, discs and blades to go with them.</p>
+            <ul class="hs-tags"><li>Drills &amp; drivers</li><li>Grinders</li><li>Discs &amp; bits</li></ul><div class="hs-slide__acts"><a class="btn btn--primary" href="#d/power-tools" data-to-shop>Shop power tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <figure class="hs-media"><img data-src="images/web/ingco-drills.jpg" alt="Drills on the INGCO display"></figure>
+        </div>
+      </article>
+      <article class="hs-slide" data-name="Hand tools">
+        <div class="hs-slide__bg" aria-hidden="true"><img data-src="images/web/spanners.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <span class="hs-eyebrow">Hand Tools</span>
+            <h2>The right hand tool for the job</h2>
+            <p>Spanners, pliers and cutters, hammers, saws and files, screwdrivers and plumbing tools.</p>
+            <div class="hs-slide__acts"><a class="btn btn--primary" href="#d/hand-tools" data-to-shop>Shop hand tools <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <figure class="hs-media"><img data-src="images/web/spanners.jpg" alt="Spanner sets on display"></figure>
+        </div>
+      </article>
+      <article class="hs-slide" data-name="Garden &amp; irrigation">
+        <div class="hs-slide__bg" aria-hidden="true"><img data-src="images/web/sprinklers.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <span class="hs-eyebrow">Garden Watering &amp; Irrigation</span>
+            <h2>Water the garden and the farm</h2>
+            <p>Drip irrigation, sprinklers and spray guns, garden hoses and hose fittings, filters and valves.</p>
+            <ul class="hs-tags"><li>Drip irrigation</li><li>Sprinklers</li><li>Hoses</li></ul><div class="hs-slide__acts"><a class="btn btn--primary" href="#d/garden-watering-and-irrigation" data-to-shop>Shop garden &amp; irrigation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <figure class="hs-media"><img data-src="images/web/sprinklers.jpg" alt="Garden sprinklers and spray guns"></figure>
+        </div>
+      </article>
+      <article class="hs-slide" data-name="Outdoor power">
+        <div class="hs-slide__bg" aria-hidden="true"><img data-src="images/web/lawn-mower.jpg" alt=""></div>
+        <div class="container hs-slide__grid">
+          <div class="hs-slide__text">
+            <span class="hs-eyebrow">Garden &amp; Outdoor Power</span>
+            <h2>Mowers, brush cutters and trimmers</h2>
+            <p>Petrol power for the compound and the farm, ready to work.</p>
+            <div class="hs-slide__acts"><a class="btn btn--primary" href="#d/garden-and-outdoor-power-equipment" data-to-shop>Shop outdoor power <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <figure class="hs-media"><img data-src="images/web/lawn-mower.jpg" alt="A petrol lawn mower"></figure>
+        </div>
+      </article>
+    </div>
+    <div class="hs__bar">
+      <div class="container">
+        <button type="button" class="hs__btn" data-hs-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="hs__tabs" role="group" aria-label="Choose a slide"></div>
+        <button type="button" class="hs__btn" data-hs-next aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button type="button" class="hs__btn" data-hs-pause aria-label="Pause the slides"></button>
+      </div>
     </div>
   </section>
 
@@ -153,7 +254,7 @@
         <ul class="footer__contact">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><span><a href="tel:+254725423325">0725 423 325</a><br><a href="tel:+254701761622">0701 761 622</a></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><a href="mailto:newjuniorplumbers77@gmail.com">newjuniorplumbers77@gmail.com</a></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Main branch: Kiserian Market, Nairobi–Kajiado Road, opposite Total Petrol Station<br>Also at Rimpa (Magadi Road, opposite Destiny Supermarket) and Kiserian Triangle (opposite Co-operative Bank) — <a href="location#branches">our branches</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Main branch: Kiserian Market, Nairobi–Kajiado Road, opposite Total Petrol Station<br>Also at Rimpa (Magadi Road, opposite Destiny Supermarket, <a href="tel:+254141869722">0141 869 722</a>) and Kiserian Triangle (opposite Co-operative Bank, <a href="tel:+254140378436">0140 378 436</a>) — <a href="location#branches">our branches</a></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>All branches: Mon–Sat 6:30 AM – 6:00 PM<br>Sunday: Closed</span></li>
         </ul>
       </div>
@@ -172,7 +273,7 @@
   </a>
   <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg></button>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261222v"></script>
   <script src="assets/js/catalog.js?v=20261222d"></script>
 </body>
 </html>
