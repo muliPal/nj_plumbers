@@ -2,7 +2,9 @@
 
    Products come from assets/data/catalog.json, built from the clean product list (junior_pos) by
    tools/build_catalog.py: departments, sub-departments, and products with their sizes/brands, selling
-   prices and photos. Orders are sent to the shop on WhatsApp (no online payment).
+   prices and photos. assets/data/live.json, written by the till whenever the owner changes a price,
+   hides a product or sets an offer, is laid over it, so the shop shows today's prices and offers
+   (offers for all branches only). Orders are sent to the shop on WhatsApp (no online payment).
 
    Views (the address after # decides which one shows, so Back works and links can be shared):
      (none)                 home: offers (when there are any), departments, product rows
@@ -15,6 +17,8 @@
   "use strict";
 
   const DATA = window.NJP_CATALOG_URL || "assets/data/catalog.json";
+  // Today's selling prices, hidden products and offers, written by the till (new POS) whenever they change.
+  const LIVE = window.NJP_LIVE_URL || "assets/data/live.json";
   const IMG = window.NJP_CATALOG_IMAGES || "images/catalog/";
   const CART_KEY = "njp-order-list";
   const ORDERS_KEY = "njp-sent-orders";   // orders sent from this browser, newest first (last 10)
@@ -217,7 +221,7 @@
     const one = g.v.length === 1;
     return '<article class="pcard">' +
       '<a class="pcard__open" href="' + link(g) + '">' +
-        '<div class="pcard__img">' + photo(g.p, nice(g.t)) + (o ? '<span class="pcard__badge">−' + pct(o) + "%</span>" : "") + "</div>" +
+        '<div class="pcard__img">' + photo(g.p, nice(g.t)) + (o ? '<span class="pcard__badge">−' + pct({ now: o.price, was: o.was }) + "%</span>" : "") + "</div>" +
         '<div class="pcard__info"><h3 class="pcard__name">' + esc(nice(g.t)) + "</h3>" +
         '<p class="pcard__meta">' + esc(meta) + "</p>" +
         (p ? '<p class="pcard__price">' + (p.from ? "<small>From</small> " : "") + esc(money(p.now)) +
@@ -477,8 +481,25 @@
     }, 300);
   });
 
-  fetch(DATA).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  // The live file is optional: without it the catalogue's own prices and offers stand.
+  const live = fetch(LIVE + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  function applyLive(L) {
+    if (!L) return;
+    const hidden = new Set(L.hidden || []), prices = L.prices || {};
+    D.groups = D.groups.filter(g => {
+      g.v = g.v.filter(v => !hidden.has(v[0]));
+      g.v.forEach(v => { if (Object.prototype.hasOwnProperty.call(prices, v[0])) v[2] = prices[v[0]]; });
+      const priced = g.v.map(v => v[2]).filter(p => p !== null);
+      g.lo = priced.length ? Math.min.apply(null, priced) : null;
+      g.hi = priced.length ? Math.max.apply(null, priced) : null;
+      return g.v.length > 0;
+    });
+    if (Array.isArray(L.offers)) D.offers = L.offers;
+  }
+  Promise.all([fetch(DATA).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), live]).then(([data, L]) => {
     D = data;
+    applyLive(L);
     D.groups.forEach(g => byId.set(g.id, g));
     D.depts.forEach(d => { deptById.set(d.id, d); deptBySlug.set(d.slug, d); d.subs.forEach(s => subById.set(s.id, s)); subById.set(d.id, d); });
     const now = Date.now();
