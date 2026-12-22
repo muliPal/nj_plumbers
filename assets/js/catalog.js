@@ -37,6 +37,7 @@
   let D = null;                                // the catalogue
   const byId = new Map(), deptById = new Map(), subById = new Map(), deptBySlug = new Map();
   const offerOf = new Map();                   // variant id -> {price, ends}
+  const similar = new Set();                   // photos from the till of a similar item (same group), not the product itself
   const state = { sort: "best", priced: false, photo: false, offer: false, shown: PAGE, key: "" };
 
   // ---------------------------------------------------------------- helpers
@@ -221,7 +222,7 @@
     const one = g.v.length === 1;
     return '<article class="pcard">' +
       '<a class="pcard__open" href="' + link(g) + '">' +
-        '<div class="pcard__img">' + photo(g.p, nice(g.t)) + (o ? '<span class="pcard__badge">−' + pct({ now: o.price, was: o.was }) + "%</span>" : "") + "</div>" +
+        '<div class="pcard__img">' + photo(g.p, nice(g.t)) + (similar.has(g.p) ? '<span class="photo-similar">Similar item shown</span>' : "") + (o ? '<span class="pcard__badge">−' + pct({ now: o.price, was: o.was }) + "%</span>" : "") + "</div>" +
         '<div class="pcard__info"><h3 class="pcard__name">' + esc(nice(g.t)) + "</h3>" +
         '<p class="pcard__meta">' + esc(meta) + "</p>" +
         (p ? '<p class="pcard__price">' + (p.from ? "<small>From</small> " : "") + esc(money(p.now)) +
@@ -361,7 +362,7 @@
     view.innerHTML = crumbs(parts) +
       '<article class="pp"><div class="pp__gallery">' +
         (photos.length > 1 ? '<div class="pp__thumbs">' + photos.map((f, i) => '<button type="button" data-ph="' + esc(f) + '"' + (i === 0 ? ' class="is-on"' : "") + ">" + photo(f, nice(g.t)) + "</button>").join("") + "</div>" : "") +
-        '<div class="pp__main" id="ppMain">' + photo(pick[3] || photos[0], nice(g.t), true) + '<span class="pcard__badge" id="ppBadge" hidden></span></div></div>' +
+        '<div class="pp__main" id="ppMain">' + photo(pick[3] || photos[0], nice(g.t), true) + (similar.has(pick[3] || photos[0]) ? '<span class="photo-similar">Similar item shown</span>' : "") + '<span class="pcard__badge" id="ppBadge" hidden></span></div></div>' +
       '<div class="pp__info"><h1>' + esc(nice(g.t)) + "</h1>" +
         '<p class="pp__sub">' + esc([g.v.length > 1 ? g.v.length + " sizes / types" : "", s ? s.name : ""].filter(Boolean).join(" · ")) + "</p>" +
         '<div class="pp__price" id="ppPrice"></div>' +
@@ -495,7 +496,21 @@
       g.hi = priced.length ? Math.max.apply(null, priced) : null;
       return g.v.length > 0;
     });
-    if (Array.isArray(L.offers)) D.offers = L.offers;
+    if (Array.isArray(L.offers)) {
+      D.offers = L.offers;
+      // A product on offer without a photo here gets the one the till shows for it.
+      const variants = new Map();
+      D.groups.forEach(g => g.v.forEach(v => variants.set(v[0], g)));
+      L.offers.forEach(o => {
+        const g = variants.get(o.product);
+        if (!g || !o.photo) return;
+        const v = g.v.find(x => x[0] === o.product);
+        if (v[3]) return;
+        v[3] = o.photo;
+        if (!g.p) g.p = o.photo;
+        if (o.similar) similar.add(o.photo);
+      });
+    }
   }
   Promise.all([fetch(DATA).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), live]).then(([data, L]) => {
     D = data;

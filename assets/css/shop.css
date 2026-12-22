@@ -263,3 +263,7 @@
 .cart-past b { font-size: .9rem; display: block; }
 .cart-past small { display: block; color: var(--muted); font-size: .8rem; }
 .cart-past button { flex: none; }
+
+/* A photo the till borrowed from a similar item of the same group */
+.photo-similar { position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 999px;
+  background: rgba(11, 31, 58, .72); color: #fff; font-size: 11px; font-weight: 600; pointer-events: none; }
