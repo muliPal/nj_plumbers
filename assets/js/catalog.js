@@ -23,6 +23,10 @@
   const CART_KEY = "njp-order-list";
   const ORDERS_KEY = "njp-sent-orders";   // orders sent from this browser, newest first (last 10)
   const PAGE = 40;
+  // A season dresses the offers up while it lasts (the offers themselves come from the till).
+  const SEASON = { until: "2026-12-31T00:00:00+03:00", cls: "deals--xmas", title: "Christmas Offer", sub: "10% off drills, grinders & generators" };
+  const inSeason = () => Date.now() < Date.parse(SEASON.until);
+  if (inSeason()) document.documentElement.classList.add("is-xmas");
   const ALIASES = { plumbing: "pipes-and-fittings", power: "power-tools", hand: "hand-tools",
                     machinery: "garden-and-outdoor-power-equipment", garden: "garden-watering-and-irrigation",
                     safety: "safety-wear", sanitary: "sanitaryware", taps: "taps-and-mixers" };
@@ -266,7 +270,8 @@
     let html = "";
     if (offers.length) {
       const ends = offers.map(g => offerFor(g).ends).filter(Boolean).sort()[0];
-      html += '<section class="deals"><div class="deals__head"><h2>Offers</h2>' +
+      const x = inSeason();
+      html += '<section class="deals' + (x ? " " + SEASON.cls : "") + '"><div class="deals__head"><h2>' + (x ? esc(SEASON.title) + "<small>" + esc(SEASON.sub) + "</small>" : "Offers") + "</h2>" +
         (ends ? '<span class="deals__ends">Ends <b data-ends="' + esc(ends) + '"></b></span>' : "") +
         '<a href="#offers">See all ›</a></div><div class="rail__track">' + offers.slice(0, 12).map(card).join("") + "</div></section>";
     }
@@ -293,7 +298,7 @@
       title = opts.dept.name; parts = [{ name: opts.dept.name, href: opts.sub ? deptLink(opts.dept) : "" }];
       if (opts.sub) { list = list.filter(g => g.s === opts.sub.id); title = opts.sub.name; parts.push({ name: opts.sub.name }); }
     }
-    if (opts.offers) { list = list.filter(g => offerFor(g)); title = "Offers"; parts = [{ name: "Offers" }]; }
+    if (opts.offers) { list = list.filter(g => offerFor(g)); title = inSeason() ? SEASON.title : "Offers"; parts = [{ name: title }]; }
     let score = null;
     if (opts.q) {
       const words = norm(opts.q).split(" ").filter(Boolean);

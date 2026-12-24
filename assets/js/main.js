@@ -272,6 +272,16 @@
      time left. They pause while pointed at, used, hidden or paused by the
      button, and never move by themselves when motion is reduced. */
   document.querySelectorAll("[data-slider]").forEach(root => {
+    // A seasonal slide (data-until) is taken out once its time is over, and
+    // the next one shows first.
+    root.querySelectorAll(".hs-slide[data-until]").forEach(s => {
+      if (Date.now() >= Date.parse(s.dataset.until)) {
+        s.remove();
+        const first = root.querySelector(".hs-slide");
+        if (first && !root.querySelector(".hs-slide.is-on")) first.classList.add("is-on");
+        first?.querySelectorAll("img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+      }
+    });
     const slides = Array.from(root.querySelectorAll(".hs-slide"));
     const tabs = root.querySelector(".hs__tabs");
     if (slides.length < 2 || !tabs) return;

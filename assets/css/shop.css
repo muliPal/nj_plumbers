@@ -267,3 +267,49 @@
 /* A photo the till borrowed from a similar item of the same group */
 .photo-similar { position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 999px;
   background: rgba(11, 31, 58, .72); color: #fff; font-size: 11px; font-weight: 600; pointer-events: none; }
+
+/* ---------- Christmas offer (while catalog.js's SEASON lasts) ---------- */
+.deals--xmas { border: 2px solid #0f5132; }
+.deals--xmas .deals__head {
+  position: relative; padding: 16px 18px 26px;
+  background:
+    radial-gradient(circle at 12% 30%, rgba(255,255,255,.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 38% 70%, rgba(255,255,255,.45) 0 2px, transparent 3px),
+    radial-gradient(circle at 64% 25%, rgba(255,255,255,.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 65%, rgba(255,255,255,.45) 0 2px, transparent 3px),
+    linear-gradient(100deg, #8e0b20 0%, #c8102e 55%, #0f5132 100%);
+  background-size: 140px 60px, 180px 60px, 160px 60px, 200px 60px, auto;
+}
+.deals--xmas .deals__head::after {          /* a string of fairy lights */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 10px;
+  background:
+    radial-gradient(circle, #f6c453 0 4px, transparent 5px) 0 0 / 48px 10px repeat-x,
+    radial-gradient(circle, #2ecc71 0 4px, transparent 5px) 16px 0 / 48px 10px repeat-x,
+    radial-gradient(circle, #fff 0 4px, transparent 5px) 32px 0 / 48px 10px repeat-x;
+}
+.deals--xmas .deals__head h2 { display: flex; flex-direction: column; line-height: 1.1; font-size: 1.45rem; }
+.deals--xmas .deals__head h2 small { font: 600 .85rem var(--font-body); color: #f6c453; letter-spacing: .02em; margin-top: 3px; }
+.deals--xmas .deals__ends b { color: #8e0b20; }
+.deals--xmas .rail__track { background: linear-gradient(#fff8ec, #fff); }
+.is-xmas .pcard__badge { background: #c8102e; box-shadow: 0 0 0 2px #f6c453; }
+
+/* the hero slide */
+.hs-slide--xmas .hs-slide__bg::after {
+  background:
+    radial-gradient(circle at 8% 20%, rgba(255,255,255,.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 30% 80%, rgba(255,255,255,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 55% 35%, rgba(255,255,255,.4) 0 2px, transparent 3px),
+    linear-gradient(105deg, rgba(110,8,24,.97) 0%, rgba(160,12,36,.92) 50%, rgba(15,81,50,.85) 100%);
+  background-size: 120px 90px, 170px 110px, 150px 80px, auto;
+}
+.hs-slide--xmas .hs-eyebrow { color: #f6c453; }
+.hs-xmas__title { color: #fff; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.05; margin: 0 0 14px; }
+.hs-xmas__title span { color: #f6c453; display: block; }
+.hs-slide--xmas .hs-tags li { background: rgba(15,81,50,.55); border-color: rgba(246,196,83,.5); }
+.hs-xmas__badge {
+  position: absolute; top: 14px; right: 14px; width: 96px; height: 96px; border-radius: 50%; background: #f6c453; color: #8e0b20;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font: 800 1.9rem/1 var(--font-head);
+  box-shadow: 0 8px 20px rgba(0,0,0,.3); transform: rotate(-10deg);
+}
+.hs-xmas__badge small { font-size: .9rem; text-transform: uppercase; }
+@media (max-width: 860px) { .hs-xmas__badge { width: 72px; height: 72px; font-size: 1.4rem; } }
